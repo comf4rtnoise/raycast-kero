@@ -29,7 +29,7 @@ export interface Session {
   panes: Pane[];
 }
 
-export type StatusFilter = "all" | "attention" | "working" | "idle" | "exited";
+export type StatusFilter = "all" | "attention" | "working" | "waiting" | "error" | "idle" | "exited";
 export type PaneStatus = "working" | "waiting" | "idle" | "error" | "exited" | "unknown";
 
 export interface PaneItem {

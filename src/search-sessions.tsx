@@ -33,7 +33,17 @@ function keroIcon(source: string) {
   return { source, tintColor: Color.PrimaryText };
 }
 
-function CommonActions({ refresh, error }: { refresh: () => void; error?: Error }) {
+function CommonActions({
+  refresh,
+  error,
+  filter,
+  onToggleAttention,
+}: {
+  refresh: () => void;
+  error?: Error;
+  filter: StatusFilter;
+  onToggleAttention: () => void;
+}) {
   return (
     <ActionPanel.Section>
       <Action.Push
@@ -47,6 +57,12 @@ function CommonActions({ refresh, error }: { refresh: () => void; error?: Error 
         icon={keroIcon(KERO_ICONS.refresh)}
         shortcut={Keyboard.Shortcut.Common.Refresh}
         onAction={refresh}
+      />
+      <Action
+        title={filter === "attention" ? "Show All Statuses" : "Show Needs Attention"}
+        icon={Icon.Filter}
+        shortcut={{ modifiers: ["cmd", "shift"], key: "f" }}
+        onAction={onToggleAttention}
       />
       <InstallKeroAction error={error} />
       <Action
@@ -78,6 +94,10 @@ export default function SearchSessions() {
     // the same toast on every polling failure or changing the root title.
     void showFailureToast(error, { title: "Sessions May Be Outdated" }).catch(() => undefined);
   }, [error, hasSnapshot]);
+
+  function toggleAttention() {
+    setFilter((current) => (current === "attention" ? "all" : "attention"));
+  }
 
   async function focus(item: PaneItem) {
     if (focusing.current) return;
@@ -117,9 +137,13 @@ export default function SearchSessions() {
         >
           <List.Dropdown.Item title="All Statuses" value="all" />
           <List.Dropdown.Item title="Needs Attention" value="attention" />
-          <List.Dropdown.Item title="Working" value="working" />
-          <List.Dropdown.Item title="Idle" value="idle" />
-          <List.Dropdown.Item title="Exited" value="exited" />
+          <List.Dropdown.Section>
+            <List.Dropdown.Item title="Working" value="working" />
+            <List.Dropdown.Item title="Waiting" value="waiting" />
+            <List.Dropdown.Item title="Error" value="error" />
+            <List.Dropdown.Item title="Idle" value="idle" />
+            <List.Dropdown.Item title="Exited" value="exited" />
+          </List.Dropdown.Section>
         </List.Dropdown>
       }
     >
@@ -143,7 +167,7 @@ export default function SearchSessions() {
         }
         actions={
           <ActionPanel>
-            <CommonActions refresh={refresh} error={error} />
+            <CommonActions refresh={refresh} error={error} filter={filter} onToggleAttention={toggleAttention} />
           </ActionPanel>
         }
       />
@@ -209,7 +233,12 @@ export default function SearchSessions() {
                           content={item.id}
                         />
                       </ActionPanel.Section>
-                      <CommonActions refresh={refresh} error={error} />
+                      <CommonActions
+                        refresh={refresh}
+                        error={error}
+                        filter={filter}
+                        onToggleAttention={toggleAttention}
+                      />
                     </ActionPanel>
                   }
                 />
@@ -226,7 +255,7 @@ export default function SearchSessions() {
             icon={Icon.ExclamationMark}
             actions={
               <ActionPanel>
-                <CommonActions refresh={refresh} error={error} />
+                <CommonActions refresh={refresh} error={error} filter={filter} onToggleAttention={toggleAttention} />
               </ActionPanel>
             }
           />

@@ -133,7 +133,7 @@ test("status filters use Kero states, not process presence", () => {
   for (const status of ["working", "waiting", "idle", "error", "exited", "unknown"] as const) {
     assert.equal(matchesStatus(status, "all"), true);
     assert.equal(matchesStatus(status, "attention"), status === "waiting" || status === "error");
-    for (const filter of ["working", "idle", "exited"] as const) {
+    for (const filter of ["working", "waiting", "error", "idle", "exited"] as const) {
       assert.equal(matchesStatus(status, filter), status === filter);
     }
   }

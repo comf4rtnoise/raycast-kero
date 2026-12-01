@@ -12,7 +12,7 @@ Requires macOS and Raycast. This extension works with local Kero sessions only, 
 
 Type a project, session name, directory, Git branch, or agent to find the terminal you need. Results are grouped by project, with one result per pane. Select a result and press **↵** to open it in Kero.
 
-Use the status filter to narrow the list. **Needs Attention** shows panes marked as waiting or in an error state; **Working** shows those marked as working. Status comes from Kero—an **Idle** pane may still contain a running server and does not necessarily mean a task has finished.
+Use the status filter to narrow the list to **Working**, **Waiting**, **Error**, **Idle**, or **Exited** panes. **Needs Attention** combines Waiting and Error. Press **⌘⇧F** to switch to Needs Attention, or press it again to return to **All Statuses**, without clearing your search. This action is also available in **⌘K**, even when there are no matches. Status comes from Kero—an **Idle** pane may still contain a running server and does not necessarily mean a task has finished.
 
 The list refreshes automatically while open. Press **⌘K** for more actions, including copying a working directory or session/pane ID, or **⌘R** to refresh manually.
 
